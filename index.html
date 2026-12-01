@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efraín Morales — Desempeño digital Nov 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#120810; --card:#1d1118; --card2:#241620; --line:#39222f;
+    --ink:#f4edf1; --ink2:#b09aa5; --ink3:#7d6a74;
+    --teal:#2fb3d6; --teal-d:#0A7FA8; --guinda:#c04a73; --gold:#d8aa6d;
+    --up:#4ad184; --down:#e86a6a;
+  }
+  body { background:var(--bg); color:var(--ink); font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; min-height:100vh; }
+  .wrap { max-width:1220px; margin:0 auto; padding:36px 28px 60px; }
+
+  header .eyebrow { font-size:12px; letter-spacing:5px; color:var(--gold); font-weight:700; }
+  header h1 { font-size:clamp(28px,4.5vw,46px); font-weight:800; letter-spacing:-1px; margin-top:8px; line-height:1.05; }
+  header h1 span { color:var(--teal); }
+  header .period { color:var(--ink2); font-size:14px; margin-top:10px; }
+  header .period b { color:var(--ink); }
+
+  nav { display:flex; gap:8px; margin:28px 0 26px; flex-wrap:wrap; }
+  nav button { background:var(--card); color:var(--ink2); border:1px solid var(--line); padding:10px 18px; font-size:13.5px; font-weight:700; cursor:pointer; border-radius:999px; letter-spacing:0.4px; transition:all .15s; }
+  nav button:hover { color:var(--ink); border-color:var(--ink3); }
+  nav button.on { background:var(--guinda); border-color:var(--guinda); color:#fff; }
+
+  .view { display:none; animation:fade .3s ease; }
+  .view.on { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 15px; position:relative; overflow:hidden; }
+  .tile::before { content:""; position:absolute; top:0; left:0; right:0; height:4px; background:var(--teal); }
+  .tile.g::before { background:var(--guinda); }
+  .tile.d::before { background:var(--gold); }
+  .tile .l { font-size:12.5px; color:var(--ink2); letter-spacing:0.5px; }
+  .tile .n { font-size:33px; font-weight:800; letter-spacing:-1px; margin-top:6px; }
+  .tile .cmp { font-size:12.5px; color:var(--ink3); margin-top:6px; }
+  .delta { display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-top:9px; }
+  .delta.up { color:var(--up); background:rgba(74,209,132,.12); }
+  .delta.dn { color:var(--down); background:rgba(232,106,106,.12); }
+  .delta.fl { color:var(--ink2); background:rgba(176,154,165,.12); }
+
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-top:16px; }
+  .panel h3 { font-size:13px; letter-spacing:2.5px; color:var(--gold); font-weight:800; margin-bottom:18px; }
+  .panel h3 small { color:var(--ink3); letter-spacing:0.5px; font-weight:600; text-transform:none; }
+
+  .cmprow { margin-bottom:17px; }
+  .cmprow .t { display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px; }
+  .cmprow .t .name { color:var(--ink); font-weight:700; }
+  .cmprow .t .d { font-weight:800; }
+  .bars { display:grid; gap:4px; }
+  .bar { height:16px; border-radius:3px; position:relative; min-width:2px; width:0; transition:width .9s cubic-bezier(.2,.7,.2,1); }
+  .bar.prev { background:#4a3340; }
+  .bar.now { background:linear-gradient(90deg,var(--teal-d),var(--teal)); }
+  .bar.gd { background:linear-gradient(90deg,#8a3053,var(--guinda)); }
+  .bar span { position:absolute; left:calc(100% + 8px); top:50%; transform:translateY(-50%); font-size:12px; color:var(--ink2); white-space:nowrap; font-weight:700; }
+  .bar.now span, .bar.gd span { color:var(--ink); }
+  .legend { display:flex; gap:18px; font-size:12px; color:var(--ink2); margin-bottom:16px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+
+  .cols2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:820px){ .cols2 { grid-template-columns:1fr; } }
+
+  .insight { border-left:4px solid var(--guinda); background:var(--card2); padding:14px 18px; border-radius:0 10px 10px 0; font-size:14.5px; line-height:1.55; color:var(--ink2); margin-top:16px; }
+  .insight b { color:var(--ink); }
+
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; font-size:11px; letter-spacing:1.5px; color:var(--gold); padding:9px 10px; font-weight:800; border-bottom:1px solid var(--line); }
+  th.r, td.r { text-align:right; }
+  td { padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.4; color:var(--ink2); }
+  td b { color:var(--ink); }
+  td a { color:var(--teal); text-decoration:none; font-weight:600; font-size:12.5px; }
+  tr.total td { font-weight:800; color:var(--ink); border-bottom:none; border-top:2px solid var(--ink3); }
+  .tag { display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:1px; padding:2px 8px; border-radius:999px; background:rgba(47,179,214,.14); color:var(--teal); margin-right:5px; }
+  .tag.gd { background:rgba(192,74,115,.16); color:#e58cab; }
+  .tag.au { background:rgba(216,170,109,.14); color:var(--gold); }
+
+  .cloudbox { text-align:center; padding:8px 0 2px; }
+  .cloudbox img { max-width:100%; height:auto; }
+
+  /* nube de palabras viva */
+  .cloudwrap { width:100%; overflow:hidden; position:relative; }
+  .cw { position:relative; width:1500px; height:720px; transform-origin:0 0; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .cw span { position:absolute; line-height:1; white-space:nowrap; font-weight:800; letter-spacing:-0.5px;
+             transition:transform .5s cubic-bezier(.2,.8,.3,1.2), text-shadow .5s, filter .5s, opacity .6s;
+             transform-origin:center; opacity:0; }
+  .cw.ready span { opacity:1; }
+  .cw span.hl { transform:scale(1.32); filter:brightness(1.35); z-index:5;
+                text-shadow:0 0 18px rgba(47,179,214,.8), 0 0 42px rgba(47,179,214,.45); }
+  .cw span.hl.ghl { text-shadow:0 0 18px rgba(216,170,109,.85), 0 0 42px rgba(216,170,109,.5); }
+  .cw span.hl.phl { text-shadow:0 0 18px rgba(229,140,171,.85), 0 0 42px rgba(229,140,171,.5); }
+
+  .hrow { display:flex; align-items:center; gap:10px; margin-bottom:9px; font-size:13px; }
+  .hrow .lbl { width:95px; color:var(--ink2); flex-shrink:0; }
+  .hrow .trk { flex:1; background:#2c1b26; border-radius:3px; height:13px; overflow:hidden; }
+  .hrow .fill { height:100%; background:var(--teal-d); border-radius:3px; width:0; transition:width .9s ease; }
+  .hrow .fill.gd { background:var(--guinda); }
+  .hrow .val { width:52px; text-align:right; font-weight:700; }
+  .gender { display:flex; height:22px; border-radius:6px; overflow:hidden; font-size:11.5px; font-weight:800; margin-top:8px; }
+  .gender .m { background:var(--teal-d); display:flex; align-items:center; padding-left:8px; }
+  .gender .f { background:var(--guinda); display:flex; align-items:center; justify-content:flex-end; padding-right:8px; }
+  .gname { font-size:13px; color:var(--ink2); margin-top:14px; font-weight:700; }
+
+  /* timeline de hitos */
+  .tl { position:relative; margin:10px 0 4px; padding-left:22px; }
+  .tl::before { content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:var(--line); }
+  .tl .ev { position:relative; margin-bottom:16px; }
+  .tl .ev::before { content:""; position:absolute; left:-21px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--teal); border:3px solid var(--bg); }
+  .tl .ev.big::before { background:var(--guinda); }
+  .tl .ev .d { font-size:11.5px; letter-spacing:1.5px; color:var(--gold); font-weight:800; }
+  .tl .ev .tt { font-size:14.5px; font-weight:700; margin-top:2px; }
+  .tl .ev .ds { font-size:13px; color:var(--ink2); margin-top:2px; line-height:1.45; }
+
+  /* insights */
+  .igrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:820px){ .igrid { grid-template-columns:1fr; } }
+  .icard { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:18px 20px 16px; position:relative; }
+  .inum { font-size:30px; font-weight:800; color:var(--guinda); letter-spacing:-1px; opacity:.85; }
+  .ititle { font-size:16px; font-weight:800; margin-top:6px; color:var(--ink); }
+  .ibody { font-size:13.5px; color:var(--ink2); line-height:1.55; margin-top:7px; }
+  .ibody b { color:var(--teal); }
+
+  footer { margin-top:34px; color:var(--ink3); font-size:12px; line-height:1.6; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">DESEMPEÑO DIGITAL · NOVIEMBRE 2026</div>
+    <h1>Efraín Morales <span>· Conagua</span></h1>
+    <div class="period">Meta: <b>2–29 nov</b> vs 28 días previos &nbsp;·&nbsp; X: <b>3–30 nov</b> vs 4 semanas previas &nbsp;·&nbsp; Corte: <b>30 nov 2026</b></div>
+  </header>
+
+  <nav>
+    <button class="on" data-v="resumen">Resumen</button>
+    <button data-v="fb">Facebook</button>
+    <button data-v="ig">Instagram</button>
+    <button data-v="x">X</button>
+    <button data-v="contenido">Contenido top</button>
+    <button data-v="conv">Conversación</button>
+    <button data-v="creadores">Creadores</button>
+    <button data-v="aud">Audiencia</button>
+  </nav>
+
+  <!-- ================= RESUMEN ================= -->
+  <section class="view on" id="v-resumen">
+    <div class="tiles">
+      <div class="tile"><div class="l">Alcance en Meta (FB + IG)</div><div class="n">199,467</div><div class="cmp">mes anterior: 41,595</div><span class="delta up">▲ 380%</span></div>
+      <div class="tile"><div class="l">Visualizaciones en Meta</div><div class="n">350,100</div><div class="cmp">mes anterior: 114,000</div><span class="delta up">▲ 207%</span></div>
+      <div class="tile g"><div class="l">Interacciones (FB + IG + X)</div><div class="n">7,063</div><div class="cmp">mes anterior: 3,713</div><span class="delta up">▲ 90%</span></div>
+      <div class="tile g"><div class="l">Nuevos seguidores (FB + IG)</div><div class="n">458</div><div class="cmp">mes anterior: 241</div><span class="delta up">▲ 90%</span></div>
+      <div class="tile d"><div class="l">Comentarios y respuestas</div><div class="n">~240</div><div class="cmp">en sus cuentas, en el mes</div><span class="delta up">▲ sentimiento favorable</span></div>
+      <div class="tile d"><div class="l">Alcance vía creadores</div><div class="n">~183,000</div><div class="cmp">activación con 5 perfiles</div><span class="delta up">capa adicional</span></div>
+    </div>
+
+    <div class="panel">
+      <h3>ALCANCE POR PLATAFORMA <small>— mes actual vs mes anterior</small></h3>
+      <div class="legend"><span><i style="background:#4a3340"></i>Mes anterior</span><span><i style="background:var(--teal)"></i>Mes actual</span></div>
+      <div class="cmprow"><div class="t"><span class="name">Facebook — alcance</span><span class="d" style="color:var(--up)">▲ 352%</span></div>
+        <div class="bars"><div class="bar prev" data-w="22.1"><span>35,243</span></div><div class="bar now" data-w="100"><span>159,367</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Instagram — alcance</span><span class="d" style="color:var(--up)">▲ 531%</span></div>
+        <div class="bars"><div class="bar prev" data-w="4"><span>6,352</span></div><div class="bar now" data-w="25.2"><span>40,100</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">X — impresiones</span><span class="d" style="color:var(--teal)">▲ despegue última semana</span></div>
+        <div class="bars"><div class="bar prev" data-w="12.4"><span>19,820</span></div><div class="bar now" data-w="12.4"><span>19,800 · 46% en la última semana</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Creadores de contenido (activación CONAGUA)</span><span class="d" style="color:#e58cab">nueva capa</span></div>
+        <div class="bars"><div class="bar prev" data-w="0.1"><span>—</span></div><div class="bar gd" data-w="70"><span>~183,000 vistas estimadas</span></div></div></div>
+    </div>
+
+    <div class="insight"><b>La mejora es estructural, no un pico aislado:</b> el alcance propio en Meta casi se quintuplicó y el 91–95% llegó a personas que no lo seguían. A eso se suma la capa de creadores (~183 mil vistas) y el arranque de X en la última semana. En conjunto, la operación puso el nombre y la obra de Conagua frente a <b>≈380 mil pares de ojos</b> en noviembre, contra ~56 mil del mes anterior.</div>
+
+    <div class="panel">
+      <h3>PRINCIPALES INSIGHTS DEL MES</h3>
+      <div class="igrid">
+        <div class="icard"><div class="inum">01</div>
+          <div class="ititle">El crecimiento viene de audiencia nueva</div>
+          <div class="ibody">El 91% del alcance en Facebook y el 95% en Instagram llegó a personas que <b>no siguen</b> las cuentas. El personaje salió de su burbuja: las interacciones de no seguidores crecieron 440% en FB.</div></div>
+        <div class="icard"><div class="inum">02</div>
+          <div class="ititle">Hay una fórmula ganadora identificada</div>
+          <div class="ibody">Evento territorial con la Presidenta o gobernadores + foto de obra + pauta el mismo día. Las dos piezas que la siguieron (Zumpango y Pozo Colosio II) concentran el <b>70% del alcance del mes</b>.</div></div>
+        <div class="icard"><div class="inum">03</div>
+          <div class="ititle">Instagram es donde mejor convierte</div>
+          <div class="ibody">La mayor aceleración proporcional (alcance ↑531%) y la mejor conversión a base propia: <b>+279 seguidores</b>, casi el triple del ritmo previo, con 39% de audiencia en CDMX.</div></div>
+        <div class="icard"><div class="inum">04</div>
+          <div class="ititle">X despegó al final del mes</div>
+          <div class="ibody">Venía plano; del 24 al 30 nov generó el 46% de sus impresiones y la tasa de interacción pasó de ~0.5% a <b>4.2%</b>. Sostener cadencia diaria ahí es la oportunidad inmediata.</div></div>
+        <div class="icard"><div class="inum">05</div>
+          <div class="ititle">La página ya opera como ventanilla ciudadana</div>
+          <div class="ibody">La gente pide obra y contacto con nombre y lugar (Cuautitlán Izcalli, El Teul, Guadalajara). Responder públicamente 2–3 demandas por semana convertiría esa ventanilla en <b>narrativa de resultados</b>.</div></div>
+        <div class="icard"><div class="inum">06</div>
+          <div class="ititle">El reconocimiento es al personaje</div>
+          <div class="ibody">"Trabajo increíble en toda la República, como nunca se había visto" — el sentimiento favorable se dirige a Efraín, no solo a la institución, y la capa de creadores dejó <b>testimonios espontáneos de beneficiarios</b> listos para reutilizarse.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FACEBOOK ================= -->
+  <section class="view" id="v-fb">
+    <div class="tiles">
+      <div class="tile"><div class="l">Alcance (espectadores)</div><div class="n">159,367</div><div class="cmp">anterior: 35,243</div><span class="delta up">▲ 352%</span></div>
+      <div class="tile"><div class="l">Visualizaciones</div><div class="n">259,300</div><div class="cmp">anterior: 84,800</div><span class="delta up">▲ 206%</span></div>
+      <div class="tile g"><div class="l">Interacciones</div><div class="n">4,800</div><div class="cmp">anterior: 1,807</div><span class="delta up">▲ 166%</span></div>
+      <div class="tile g"><div class="l">Visitas a la página</div><div class="n">4,300</div><div class="cmp">anterior: 3,601</div><span class="delta up">▲ 19%</span></div>
+      <div class="tile d"><div class="l">Nuevos seguidores</div><div class="n">179</div><div class="cmp">anterior: 142 · netos: 165</div><span class="delta up">▲ 26%</span></div>
+      <div class="tile d"><div class="l">Seguidores totales</div><div class="n">4,005</div><div class="cmp">al 30 nov 2026</div><span class="delta fl">base en crecimiento</span></div>
+    </div>
+    <div class="panel">
+      <h3>MES ACTUAL VS MES ANTERIOR</h3>
+      <div class="legend"><span><i style="background:#4a3340"></i>Mes anterior</span><span><i style="background:var(--teal)"></i>Mes actual</span></div>
+      <div class="cmprow"><div class="t"><span class="name">Visualizaciones</span><span class="d" style="color:var(--up)">▲ 206%</span></div>
+        <div class="bars"><div class="bar prev" data-w="32.7"><span>84,800</span></div><div class="bar now" data-w="100"><span>259,300</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Alcance</span><span class="d" style="color:var(--up)">▲ 352%</span></div>
+        <div class="bars"><div class="bar prev" data-w="13.6"><span>35,243</span></div><div class="bar now" data-w="61.5"><span>159,367</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Interacciones</span><span class="d" style="color:var(--up)">▲ 166%</span></div>
+        <div class="bars"><div class="bar prev" data-w="0.9"><span>1,807</span></div><div class="bar now" data-w="2.4"><span>4,800</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Semana 22–28 nov (espectadores)</span><span class="d" style="color:var(--teal)">60% del mes en 7 días</span></div>
+        <div class="bars"><div class="bar now" data-w="36.7"><span>95,000</span></div></div></div>
+    </div>
+    <div class="insight"><b>Distribución fuera de la base propia:</b> 91.3% de las visualizaciones fue a no seguidores (▲18% vs el mes previo) y las interacciones de no seguidores crecieron <b>440%</b>. La semana del 22–28 nov — eventos con la Presidenta en Zumpango y Ecatepec, con pauta de respaldo — concentró 95 mil espectadores: el 60% del alcance del mes.</div>
+  </section>
+
+  <!-- ================= INSTAGRAM ================= -->
+  <section class="view" id="v-ig">
+    <div class="tiles">
+      <div class="tile"><div class="l">Alcance</div><div class="n">40,100</div><div class="cmp">anterior: 6,352</div><span class="delta up">▲ 531%</span></div>
+      <div class="tile"><div class="l">Visualizaciones</div><div class="n">90,800</div><div class="cmp">anterior: 29,200</div><span class="delta up">▲ 211%</span></div>
+      <div class="tile g"><div class="l">Interacciones</div><div class="n">1,600</div><div class="cmp">anterior: 1,077</div><span class="delta up">▲ 49%</span></div>
+      <div class="tile d"><div class="l">Nuevos seguidores</div><div class="n">279</div><div class="cmp">anterior: 99</div><span class="delta up">▲ 182%</span></div>
+      <div class="tile d"><div class="l">Seguidores totales</div><div class="n">3,986</div><div class="cmp">al 30 nov 2026</div><span class="delta fl">base en crecimiento</span></div>
+    </div>
+    <div class="panel">
+      <h3>MES ACTUAL VS MES ANTERIOR</h3>
+      <div class="legend"><span><i style="background:#4a3340"></i>Mes anterior</span><span><i style="background:var(--teal)"></i>Mes actual</span></div>
+      <div class="cmprow"><div class="t"><span class="name">Visualizaciones</span><span class="d" style="color:var(--up)">▲ 211%</span></div>
+        <div class="bars"><div class="bar prev" data-w="32.2"><span>29,200</span></div><div class="bar now" data-w="100"><span>90,800</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Alcance</span><span class="d" style="color:var(--up)">▲ 531%</span></div>
+        <div class="bars"><div class="bar prev" data-w="7"><span>6,352</span></div><div class="bar now" data-w="44.2"><span>40,100</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Alcance a no seguidores</span><span class="d" style="color:var(--up)">▲ 714%</span></div>
+        <div class="bars"><div class="bar prev" data-w="5.2"><span>≈4,700</span></div><div class="bar now" data-w="42"><span>38,114</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">Nuevos seguidores</span><span class="d" style="color:var(--up)">▲ 182%</span></div>
+        <div class="bars"><div class="bar prev" data-w="2"><span>99</span></div><div class="bar now" data-w="5.6"><span>279</span></div></div></div>
+    </div>
+    <div class="insight"><b>La plataforma con mayor aceleración proporcional y mejor conversión:</b> el 95% del alcance fue a cuentas que no lo seguían, y aun así sumó +279 seguidores — casi el triple del ritmo previo. El perfil demográfico de IG (39% CDMX, audiencia más joven) lo vuelve la vitrina ideal del personaje en el centro del país.</div>
+  </section>
+
+  <!-- ================= X ================= -->
+  <section class="view" id="v-x">
+    <div class="tiles">
+      <div class="tile"><div class="l">Impresiones (4 semanas)</div><div class="n">19,800</div><div class="cmp">anterior: 19,820</div><span class="delta fl">= estable</span></div>
+      <div class="tile"><div class="l">Impresiones última semana</div><div class="n">9,200</div><div class="cmp">46% del total del mes</div><span class="delta up">▲ despegue 24–26 nov</span></div>
+      <div class="tile g"><div class="l">Tasa de interacción (7 días)</div><div class="n">4.2%</div><div class="cmp">promedio del mes: 3.3%</div><span class="delta up">▲ 740%</span></div>
+      <div class="tile g"><div class="l">Interacciones (4 semanas)</div><div class="n">663</div><div class="cmp">última semana: 393 (59%)</div><span class="delta dn">▼ 20% vs mes previo</span></div>
+      <div class="tile d"><div class="l">Respuestas recibidas</div><div class="n">51</div><div class="cmp">anterior: 34</div><span class="delta up">▲ 50%</span></div>
+      <div class="tile d"><div class="l">Reposts · Me gusta</div><div class="n">197 · 326</div><div class="cmp">4 semanas</div><span class="delta fl">guardados: 5</span></div>
+    </div>
+    <div class="panel">
+      <h3>PUBLICACIONES TOP EN X <small>— vistas por post (incluyen impulso de pauta)</small></h3>
+      <div class="cmprow"><div class="t"><span class="name">24 nov · Zumpango con la Presidenta — "derecho humano al agua"</span><span class="d" style="color:var(--ink)">31,000 vistas</span></div>
+        <div class="bars"><div class="bar now" data-w="100"><span>561 likes · 140 reposts · 21 respuestas</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">26 nov · Reunión de trabajo con el gobernador</span><span class="d" style="color:var(--ink)">12,000 vistas</span></div>
+        <div class="bars"><div class="bar now" data-w="38.7"><span>69 likes · 31 reposts</span></div></div></div>
+      <div class="cmprow"><div class="t"><span class="name">25 nov · Pozo Colosio II, Ecatepec</span><span class="d" style="color:var(--ink)">1,000 vistas</span></div>
+        <div class="bars"><div class="bar now" data-w="3.2"><span>69 likes · 37 reposts</span></div></div></div>
+    </div>
+    <div class="insight"><b>X venía plano y arrancó con la operación:</b> el volumen del mes es igual al anterior, pero casi la mitad se generó del 24 al 30 de noviembre. La tasa de interacción pasó de ~0.5% a 4.2% — el contenido nuevo genera 8 veces más respuesta por impresión — y el post de Zumpango se convirtió en su pieza más vista del año en la plataforma.</div>
+  </section>
+
+  <!-- ================= CONTENIDO TOP ================= -->
+  <section class="view" id="v-contenido">
+    <div class="panel" style="margin-top:0">
+      <h3>PUBLICACIONES CON MEJOR DESEMPEÑO <small>— Meta, 2–29 nov (publicación cruzada FB + IG)</small></h3>
+      <table>
+        <tr><th>#</th><th>Publicación</th><th class="r">Visualizaciones</th><th class="r">Alcance</th><th class="r">Interacciones</th><th class="r">Comentarios</th><th class="r">Compartidos</th></tr>
+        <tr><td><b>1</b></td><td><b>Supervisión Laguna de Zumpango con la Presidenta</b> · 24 nov<br><span class="tag">CON PAUTA</span>"Bajo el liderazgo de nuestra Presidenta… derecho humano al agua"</td><td class="r"><b>109,407</b></td><td class="r"><b>86,864</b></td><td class="r"><b>2,694</b></td><td class="r">123</td><td class="r">97</td></tr>
+        <tr><td><b>2</b></td><td><b>Pozo Colosio II, Ecatepec</b> · 25 nov<br><span class="tag">CON PAUTA</span>"Por instrucción de nuestra presidenta… modernización de la infraestructura hidráulica"</td><td class="r"><b>75,025</b></td><td class="r">57,832</td><td class="r">319</td><td class="r">20</td><td class="r">31</td></tr>
+        <tr><td><b>3</b></td><td><b>Obra Chalco y Valle de Chalco</b> · 12 nov<br><span class="tag">CON PAUTA</span>"Una obra que cambiará la vida de miles de familias"</td><td class="r"><b>22,499</b></td><td class="r">14,277</td><td class="r">391</td><td class="r">13</td><td class="r">52</td></tr>
+        <tr><td><b>4</b></td><td><b>Reunión de trabajo con el gobernador</b> · 25 nov<br>orgánica</td><td class="r"><b>13,783</b></td><td class="r">5,914</td><td class="r">299</td><td class="r">14</td><td class="r">33</td></tr>
+        <tr><td><b>5</b></td><td><b>Espacios de cultura del agua, Tlaxcala</b> · 13 nov<br>con la Gobernadora Lorena Cuéllar</td><td class="r"><b>9,904</b></td><td class="r">3,627</td><td class="r">239</td><td class="r">12</td><td class="r">26</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>DÍAS Y MOMENTOS CLAVE DEL MES</h3>
+      <div class="tl">
+        <div class="ev"><div class="d">12–13 NOV</div><div class="tt">Primer impulso: Chalco y Tlaxcala</div><div class="ds">Arranca la operación de contenido: obra de Chalco (22.5K visualizaciones) e inauguración en Tlaxcala. Primer repunte visible en las tres plataformas.</div></div>
+        <div class="ev big"><div class="d">24 NOV</div><div class="tt">El mejor día del mes: Zumpango con la Presidenta</div><div class="ds">La publicación insignia del periodo: 109K visualizaciones y 86.8K de alcance en Meta, 31K vistas en X. Por sí sola explica ~40% del alcance mensual.</div></div>
+        <div class="ev big"><div class="d">25–26 NOV</div><div class="tt">Se sostiene la ola</div><div class="ds">Pozo Colosio II (75K visualizaciones) y agenda con gobernadores. En X, los dos días más altos del mes; en Meta, la semana cierra con 95K espectadores.</div></div>
+        <div class="ev"><div class="d">28–29 NOV</div><div class="tt">Capa de creadores</div><div class="ds">Se activa la red de 5 creadores con contenido sobre La Laguna, Chalco y Acapulco: ~183 mil vistas adicionales fuera de las cuentas oficiales.</div></div>
+      </div>
+      <div class="insight"><b>El patrón que funciona:</b> evento territorial con la Presidenta o gobernadores + foto de obra + pauta de respaldo el mismo día. Las dos piezas top siguen esa fórmula y concentran el 70% del alcance del mes.</div>
+    </div>
+  </section>
+
+  <!-- ================= CONVERSACIÓN ================= -->
+  <section class="view" id="v-conv">
+    <div class="tiles">
+      <div class="tile"><div class="l">Comentarios y respuestas en el mes</div><div class="n">~240</div><div class="cmp">FB ~190 · X 51 · IG</div><span class="delta up">▲ en las 3 plataformas</span></div>
+      <div class="tile g"><div class="l">Sentimiento dominante</div><div class="n">Positivo</div><div class="cmp">reconocimiento y felicitaciones</div><span class="delta up">crítica &lt;5%, sin tracción</span></div>
+      <div class="tile d"><div class="l">Comentarios en el post top</div><div class="n">123</div><div class="cmp">Zumpango, 24 nov</div><span class="delta fl">moderación activa</span></div>
+    </div>
+    <div class="panel">
+      <h3>NUBE DE CONVERSACIÓN <small>— comentarios en las cuentas de Efraín Morales, nov 2026</small></h3>
+      <div class="cloudwrap"><div class="cw" id="cw-efrain"><span style="left:202px;top:469px;font-size:283.9px;color:#cfc3ca">saludos</span>
+<span style="left:512px;top:245px;font-size:211.5px;color:#2fb3d6">efraín</span>
+<span style="left:309px;top:6px;font-size:193.6px;color:#2fb3d6">trabajo</span>
+<span style="left:164px;top:169px;font-size:65.8px;color:#7fd4ea">excelente trabajo</span>
+<span style="left:56px;top:461px;font-size:64.9px;color:#2fb3d6">felicidades</span>
+<span style="left:45px;top:337px;font-size:53.6px;color:#e58cab">viva morena</span>
+<span style="left:237px;top:267px;font-size:53.6px;color:#7fd4ea">viva</span>
+<span style="left:1260px;top:139px;font-size:53.6px;color:#2fb3d6">méxico</span>
+<span style="left:1285px;top:421px;font-size:53.6px;color:#7fd4ea">pueblo</span>
+<span style="left:26px;top:90px;font-size:53.6px;color:#d8aa6d">guerreros</span>
+<span style="left:32px;top:398px;font-size:53.6px;color:#2fb3d6">valientes</span>
+<span style="left:676px;top:432px;font-size:48.9px;color:#2fb3d6">inteligentes</span>
+<span style="left:1138px;top:11px;font-size:46.1px;color:#cfc3ca">morales</span>
+<span style="left:1159px;top:241px;font-size:45.1px;color:#cfc3ca">enhorabuena</span>
+<span style="left:9px;top:36px;font-size:44.2px;color:#2fb3d6">cdmx</span>
+<span style="left:437px;top:247px;font-size:44.2px;color:#d8aa6d">colonia</span>
+<span style="left:1239px;top:78px;font-size:44.2px;color:#2fb3d6">apatlaco</span>
+<span style="left:807px;top:494px;font-size:41.4px;color:#7fd4ea">excelente</span>
+<span style="left:157px;top:22px;font-size:35.7px;color:#cfc3ca">admiro</span>
+<span style="left:37px;top:590px;font-size:35.7px;color:#2fb3d6">logros</span>
+<span style="left:363px;top:401px;font-size:35.7px;color:#7fd4ea">gracias</span>
+<span style="left:823px;top:248px;font-size:33.8px;color:#2fb3d6">mis respetos</span>
+<span style="left:1320px;top:289px;font-size:33.8px;color:#d8aa6d">haciendo</span>
+<span style="left:1183px;top:491px;font-size:33.8px;color:#7fd4ea">increíble</span>
+<span style="left:462px;top:434px;font-size:33.8px;color:#2fb3d6">toda</span>
+<span style="left:1174px;top:198px;font-size:33.8px;color:#7fd4ea">república</span>
+<span style="left:562px;top:429px;font-size:33.8px;color:#7fd4ea">nunca</span>
+<span style="left:1005px;top:209px;font-size:33.8px;color:#cfc3ca">había</span>
+<span style="left:50px;top:539px;font-size:33.8px;color:#2fb3d6">visto</span>
+<span style="left:424px;top:359px;font-size:33.8px;color:#d8aa6d">gran</span>
+<span style="left:147px;top:235px;font-size:33.8px;color:#2fb3d6">agua</span>
+<span style="left:65px;top:289px;font-size:31.0px;color:#7fd4ea">siempre</span>
+<span style="left:1316px;top:341px;font-size:31.0px;color:#d8aa6d">adelante</span>
+<span style="left:468px;top:9px;font-size:31.0px;color:#e58cab">orizaba</span>
+<span style="left:767px;top:17px;font-size:31.0px;color:#cfc3ca">veracruz</span>
+<span style="left:92px;top:137px;font-size:31.0px;color:#d8aa6d">supervisando</span>
+<span style="left:1098px;top:481px;font-size:31.0px;color:#7fd4ea">obra</span>
+<span style="left:50px;top:632px;font-size:26.3px;color:#2fb3d6">potabilizadora</span>
+<span style="left:1329px;top:371px;font-size:26.3px;color:#7fd4ea">avenida</span>
+<span style="left:333px;top:229px;font-size:26.3px;color:#e58cab">chalma</span>
+<span style="left:1088px;top:431px;font-size:26.3px;color:#7fd4ea">cuautitlán</span>
+<span style="left:37px;top:190px;font-size:26.3px;color:#d8aa6d">izcalli</span>
+<span style="left:314px;top:317px;font-size:26.3px;color:#2fb3d6">atrasados</span>
+<span style="left:688px;top:522px;font-size:26.3px;color:#7fd4ea">urge</span>
+<span style="left:78px;top:663px;font-size:26.3px;color:#7fd4ea">terminen</span>
+<span style="left:1167px;top:52px;font-size:18.8px;color:#d8aa6d">derecho humano al agua</span>
+<span style="left:543px;top:546px;font-size:18.8px;color:#e58cab">obras</span>
+<span style="left:689px;top:609px;font-size:18.8px;color:#2fb3d6">apoyo</span>
+<span style="left:485px;top:116px;font-size:18.8px;color:#7fd4ea">total</span>
+<span style="left:1157px;top:462px;font-size:18.8px;color:#2fb3d6">presidenta</span></div></div>
+    </div>
+    <div class="cols2">
+      <div class="panel">
+        <h3>LO QUE DICE LA GENTE</h3>
+        <ul style="list-style:none; font-size:14px; line-height:1.5; color:var(--ink2);">
+          <li style="margin-bottom:12px"><span class="tag">RECONOCIMIENTO</span> "Está haciendo un trabajo increíble y en toda la República, como nunca antes se había visto" · "Muchas felicidades, excelente trabajo"</li>
+          <li style="margin-bottom:12px"><span class="tag au">IDENTIDAD TERRITORIAL</span> Saludos firmados con lugar: CDMX-Apatlaco, Orizaba, Zacatecas — la audiencia se presenta por territorio</li>
+          <li style="margin-bottom:12px"><span class="tag gd">GESTIÓN / DEMANDA</span> "La potabilizadora de Av. Chalma, Cuautitlán Izcalli, está atrasada, nos urge que terminen" · "Necesito comunicarme con usted, soy de El Teul, Zacatecas"</li>
+          <li style="margin-bottom:12px"><span class="tag">IDENTIDAD POLÍTICA</span> "¡Viva Morena! Viva México" — adhesión partidista espontánea en los picos</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>LECTURA ESTRATÉGICA</h3>
+        <ul style="list-style:none; font-size:14px; line-height:1.55; color:var(--ink2);">
+          <li style="margin-bottom:12px; padding-left:22px; position:relative;"><span style="position:absolute;left:0;top:7px;width:9px;height:9px;background:var(--teal)"></span>La página ya opera como <b style="color:var(--ink)">ventanilla ciudadana</b>: la gente pide obra, avances y contacto directo. Cada demanda es insumo territorial aprovechable.</li>
+          <li style="margin-bottom:12px; padding-left:22px; position:relative;"><span style="position:absolute;left:0;top:7px;width:9px;height:9px;background:var(--teal)"></span>El reconocimiento es <b style="color:var(--ink)">al personaje</b>, no solo a la institución — se consolida el posicionamiento personal de Efraín como "el que sí trabaja".</li>
+          <li style="margin-bottom:12px; padding-left:22px; position:relative;"><span style="position:absolute;left:0;top:7px;width:9px;height:9px;background:var(--guinda)"></span>La crítica es marginal y aislada; la moderación activa mantiene limpia la conversación del post insignia (22 comentarios ocultos por spam u ofensivos).</li>
+          <li style="padding-left:22px; position:relative;"><span style="position:absolute;left:0;top:7px;width:9px;height:9px;background:var(--gold)"></span>Oportunidad: responder públicamente 2–3 demandas de gestión por semana convertiría la ventanilla en narrativa de resultados.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREADORES ================= -->
+  <section class="view" id="v-creadores">
+    <div class="tiles">
+      <div class="tile"><div class="l">Vistas estimadas de la activación</div><div class="n">~183,000</div><div class="cmp">rango: 153K–213K</div><span class="delta up">capa adicional al alcance propio</span></div>
+      <div class="tile"><div class="l">Vistas confirmadas en contadores</div><div class="n">92,429</div><div class="cmp">TikTok · YouTube · X · Threads</div><span class="delta fl">verificado 30 nov</span></div>
+      <div class="tile g"><div class="l">Publicaciones</div><div class="n">17</div><div class="cmp">5 perfiles · 6 plataformas</div><span class="delta fl">La Laguna · Chalco · Acapulco</span></div>
+      <div class="tile d"><div class="l">Comentarios generados</div><div class="n">~300</div><div class="cmp">sentimiento favorable</div><span class="delta up">testimonios espontáneos</span></div>
+    </div>
+    <div class="panel">
+      <h3>DESEMPEÑO POR CREADOR <small>— vistas estimadas del conjunto de sus publicaciones</small></h3>
+      <table>
+        <tr><th>Perfil</th><th class="r">Vistas estimadas</th><th class="r">Interacciones visibles</th><th>Pieza destacada</th></tr>
+        <tr><td><b>Daniel Luna</b> · 8 piezas</td><td class="r"><b>66,900</b></td><td class="r">6,900</td><td><a href="https://youtube.com/shorts/1qwojSZXWvM">YouTube · red de agua potable (13.5K vistas)</a></td></tr>
+        <tr><td><b>Gato Antiprian</b> · 2 piezas</td><td class="r"><b>48,400</b></td><td class="r">5,540</td><td><a href="https://youtube.com/shorts/T-C2vGjA0LU">YouTube · obras Chalco (37.9K vistas, 102 comentarios)</a></td></tr>
+        <tr><td><b>El Gato Político</b> · 4 piezas</td><td class="r"><b>30,200</b></td><td class="r">3,280</td><td><a href="https://x.com/elgatopolitico_/status/2126824964514877566">X · Agua Saludable La Laguna (6.6K vistas, 544 reposts)</a></td></tr>
+        <tr><td><b>El Gallo Mx</b> · 2 piezas</td><td class="r"><b>24,300</b></td><td class="r">21</td><td><a href="https://www.youtube.com/live/IIVmnuj3KIQ">YouTube Live · mención min 26:44 (23.5K vistas)</a></td></tr>
+        <tr><td><b>Xun (La Shunca)</b> · 4 piezas</td><td class="r"><b>13,100</b></td><td class="r">1,000</td><td><a href="https://www.instagram.com/reel/DgTl0jjRDTX/">Instagram · testimonio Chalco (417 likes)</a></td></tr>
+        <tr class="total"><td>Total activación</td><td class="r">~183,000</td><td class="r">~16,700</td><td></td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>NUBE DE CONVERSACIÓN <small>— comentarios en las publicaciones de los creadores</small></h3>
+      <div class="cloudwrap"><div class="cw" id="cw-creadores"><span style="left:15px;top:288px;font-size:258.5px;color:#cfc3ca">gracias</span>
+<span style="left:9px;top:6px;font-size:211.5px;color:#cfc3ca">información</span>
+<span style="left:288px;top:509px;font-size:207.7px;color:#7fd4ea">obras</span>
+<span style="left:8px;top:210px;font-size:190.8px;color:#7fd4ea">morena</span>
+<span style="left:788px;top:189px;font-size:176.7px;color:#d8aa6d">basura</span>
+<span style="left:932px;top:506px;font-size:146.6px;color:#d8aa6d">méxico</span>
+<span style="left:934px;top:634px;font-size:96.8px;color:#7fd4ea">excelente</span>
+<span style="left:1143px;top:367px;font-size:61.1px;color:#cfc3ca">población</span>
+<span style="left:1173px;top:433px;font-size:61.1px;color:#7fd4ea">desagües</span>
+<span style="left:67px;top:635px;font-size:59.2px;color:#d8aa6d">prian</span>
+<span style="left:469px;top:5px;font-size:41.4px;color:#2fb3d6">se robaron el presupuesto</span>
+<span style="left:68px;top:583px;font-size:41.4px;color:#cfc3ca">priistas</span>
+<span style="left:652px;top:506px;font-size:41.4px;color:#e58cab">gobernaban</span>
+<span style="left:992px;top:189px;font-size:41.4px;color:#d8aa6d">estado</span>
+<span style="left:468px;top:683px;font-size:38.5px;color:#2fb3d6">no tirar basura</span>
+<span style="left:538px;top:514px;font-size:38.5px;color:#7fd4ea">obra</span>
+<span style="left:169px;top:508px;font-size:38.5px;color:#2fb3d6">magnífica</span>
+<span style="left:1159px;top:189px;font-size:37.6px;color:#7fd4ea">voto masivo</span>
+<span style="left:106px;top:18px;font-size:36.7px;color:#cfc3ca">buitres</span>
+<span style="left:1275px;top:505px;font-size:36.7px;color:#cfc3ca">desastres</span>
+<span style="left:570px;top:397px;font-size:36.7px;color:#7fd4ea">robaron</span>
+<span style="left:256px;top:686px;font-size:27.3px;color:#d8aa6d">presupuestos</span>
+<span style="left:1218px;top:340px;font-size:26.3px;color:#7fd4ea">difusión</span>
+<span style="left:1019px;top:108px;font-size:26.3px;color:#2fb3d6">grandes</span>
+<span style="left:1170px;top:509px;font-size:26.3px;color:#7fd4ea">agua</span>
+<span style="left:856px;top:187px;font-size:22.6px;color:#2fb3d6">arreglar</span>
+<span style="left:536px;top:283px;font-size:22.6px;color:#2fb3d6">90</span>
+<span style="left:1325px;top:25px;font-size:22.6px;color:#2fb3d6">gobierno</span>
+<span style="left:566px;top:183px;font-size:21.6px;color:#d8aa6d">voto</span>
+<span style="left:631px;top:169px;font-size:21.6px;color:#d8aa6d">viva</span>
+<span style="left:105px;top:690px;font-size:20.7px;color:#7fd4ea">privatizada</span>
+<span style="left:298px;top:186px;font-size:20.7px;color:#2fb3d6">embotellada</span>
+<span style="left:604px;top:113px;font-size:17.9px;color:#cfc3ca">ojalá</span>
+<span style="left:701px;top:327px;font-size:16.0px;color:#e58cab">me consta</span>
+<span style="left:198px;top:556px;font-size:16.0px;color:#cfc3ca">verdad</span>
+<span style="left:614px;top:143px;font-size:16.0px;color:#7fd4ea">puerto</span>
+<span style="left:951px;top:504px;font-size:16.0px;color:#d8aa6d">marqués</span>
+<span style="left:617px;top:438px;font-size:16.0px;color:#7fd4ea">arreglando</span>
+<span style="left:256px;top:402px;font-size:16.0px;color:#d8aa6d">tuberías</span>
+<span style="left:686px;top:191px;font-size:16.0px;color:#e58cab">viva la 4t</span>
+<span style="left:812px;top:398px;font-size:16.0px;color:#cfc3ca">nadie</span>
+<span style="left:154px;top:328px;font-size:16.0px;color:#2fb3d6">maestra</span>
+<span style="left:252px;top:468px;font-size:16.0px;color:#2fb3d6">soluciona</span>
+<span style="left:607px;top:626px;font-size:16.0px;color:#cfc3ca">gusto</span>
+<span style="left:1391px;top:344px;font-size:16.0px;color:#e58cab">ayudando</span>
+<span style="left:302px;top:282px;font-size:16.0px;color:#cfc3ca">chalco</span>
+<span style="left:1287px;top:422px;font-size:16.0px;color:#7fd4ea">drenaje</span>
+<span style="left:409px;top:37px;font-size:16.0px;color:#2fb3d6">tirar</span>
+<span style="left:1242px;top:632px;font-size:16.0px;color:#e58cab">avientan</span>
+<span style="left:480px;top:330px;font-size:16.0px;color:#e58cab">muebles</span>
+<span style="left:962px;top:634px;font-size:16.0px;color:#d8aa6d">llantas</span>
+<span style="left:488px;top:515px;font-size:16.0px;color:#7fd4ea">buen</span>
+<span style="left:622px;top:594px;font-size:16.0px;color:#e58cab">proyecto</span>
+<span style="left:778px;top:430px;font-size:16.0px;color:#2fb3d6">ayotla</span>
+<span style="left:177px;top:188px;font-size:16.0px;color:#2fb3d6">inundábamos</span>
+<span style="left:1169px;top:489px;font-size:16.0px;color:#7fd4ea">colectores</span>
+<span style="left:24px;top:187px;font-size:16.0px;color:#2fb3d6">inundamos</span>
+<span style="left:1052px;top:633px;font-size:14.1px;color:#cfc3ca">cártel del agua</span>
+<span style="left:1011px;top:442px;font-size:14.1px;color:#2fb3d6">justicia</span>
+<span style="left:783px;top:459px;font-size:14.1px;color:#e58cab">social</span></div></div>
+      <div class="insight" style="margin-top:14px"><b>Lo que dejó la activación:</b> conversación de contraste ("se robaron el presupuesto", PRIAN) y agradecimiento por las obras, con dos activos valiosos — <b>testimonios espontáneos de beneficiarios</b> ("fui a Puerto Marqués y están arreglando las tuberías", "en Ayotla ya no nos inundamos") y <b>demanda territorial</b> de replicar las obras (Coacalco, Tultitlán). Vistas estimadas con contadores públicos + interacción; detalle metodológico disponible en el reporte de verificación.</div>
+    </div>
+  </section>
+
+  <!-- ================= AUDIENCIA ================= -->
+  <section class="view" id="v-aud">
+    <div class="cols2">
+      <div class="panel" style="margin-top:0">
+        <h3>EDAD <small>— % de la audiencia</small></h3>
+        <div class="hrow"><span class="lbl">18–24</span><div class="trk"><div class="fill" data-w="6"></div></div><span class="val">1.7%</span></div>
+        <div class="hrow"><span class="lbl">25–34</span><div class="trk"><div class="fill" data-w="52"></div></div><span class="val">14.4%</span></div>
+        <div class="hrow"><span class="lbl">35–44</span><div class="trk"><div class="fill" data-w="100"></div></div><span class="val">27.6%</span></div>
+        <div class="hrow"><span class="lbl">45–54</span><div class="trk"><div class="fill" data-w="79"></div></div><span class="val">21.9%</span></div>
+        <div class="hrow"><span class="lbl">55–64</span><div class="trk"><div class="fill" data-w="80"></div></div><span class="val">22.1%</span></div>
+        <div class="hrow"><span class="lbl">65+</span><div class="trk"><div class="fill" data-w="44"></div></div><span class="val">12.3%</span></div>
+        <div class="insight" style="margin-top:18px">Audiencia madura y votante: <b>7 de cada 10 tienen entre 35 y 64 años</b>, consistente en las tres plataformas.</div>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>GÉNERO <small>— hombres / mujeres</small></h3>
+        <div class="gname">Facebook</div><div class="gender"><div class="m" style="width:58.8%">58.8%</div><div class="f" style="width:41.2%">41.2%</div></div>
+        <div class="gname">Instagram</div><div class="gender"><div class="m" style="width:61.4%">61.4%</div><div class="f" style="width:38.6%">38.6%</div></div>
+        <div class="gname">X</div><div class="gender"><div class="m" style="width:67.3%">67.3%</div><div class="f" style="width:32.7%">32.7%</div></div>
+        <h3 style="margin-top:26px">GEOGRAFÍA</h3>
+        <div class="hrow"><span class="lbl">México</span><div class="trk"><div class="fill" data-w="95"></div></div><span class="val">95%</span></div>
+        <div class="hrow"><span class="lbl">CDMX (IG)</span><div class="trk"><div class="fill" data-w="39.4"></div></div><span class="val">39.4%</span></div>
+        <div class="hrow"><span class="lbl">CDMX (FB)</span><div class="trk"><div class="fill" data-w="18.3"></div></div><span class="val">18.3%</span></div>
+        <div class="hrow"><span class="lbl">SLP (FB)</span><div class="trk"><div class="fill" data-w="4.6"></div></div><span class="val">4.6%</span></div>
+        <div class="insight" style="margin-top:18px">Audiencia <b>96% nacional</b>, con fuerte peso de CDMX y presencia en SLP, Durango, Edomex y La Laguna — alineada al mapa de obras. En X, 48% navega desde iOS y 41% desde Android.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Fuentes: Meta Business Suite (página y cuenta oficiales de Efraín Morales López; periodo 2–29 nov 2026, comparado por Meta contra los 28 días previos; publicaciones top del módulo Contenido, incluyen resultados de pauta donde se indica) · X Analytics (@Efrainmoralesl, 3–30 nov 2026; vistas por post según contador público, incluyen impulso) · Comentarios: muestreo de las publicaciones con mayor conversación en FB, IG y X (nov 2026) · Activación de creadores: verificación propia de contadores públicos al 30 nov + estimación por interacción para FB/IG (rango 10–20 vistas por like). Cifras del "mes anterior" calculadas a partir de las variaciones porcentuales reportadas por las propias plataformas. Corte: 30 de noviembre de 2026, 2:00 pm. Documento de trabajo interno.
+  </footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('nav button');
+  const views = document.querySelectorAll('.view');
+
+  /* ---- números que cuentan ---- */
+  function countUp(el){
+    if (el.dataset.orig === undefined) el.dataset.orig = el.textContent;
+    const orig = el.dataset.orig;
+    const m = orig.match(/^([~≈]?)([\d][\d,\.]*)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[2].replace(/,/g,''));
+    if (isNaN(target)) return;
+    const dec = (m[2].split('.')[1] || '').length;
+    const hasCommas = m[2].includes(',');
+    const t0 = performance.now(), dur = 1100;
+    function fmt(v){
+      let s = v.toFixed(dec);
+      if (hasCommas) s = Number(s).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+      return m[1] + s + m[3];
+    }
+    function step(t){
+      const p = Math.min((t - t0) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * e);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = orig;
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---- entrada escalonada de tarjetas ---- */
+  function stagger(view){
+    view.querySelectorAll('.tile, .panel').forEach((el, i) => {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(14px)';
+      setTimeout(() => {
+        el.style.transition = 'opacity .5s ease, transform .5s ease';
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      }, 60 + i * 70);
+    });
+  }
+
+  function animate(view){
+    view.querySelectorAll('.bar,.fill').forEach(el => {
+      el.style.width = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = el.dataset.w + '%'; }));
+    });
+    view.querySelectorAll('.tile .n').forEach(countUp);
+    stagger(view);
+    view.querySelectorAll('.cw').forEach(startCloud);
+  }
+
+  /* ---- nubes vivas: escala responsiva + resaltado cíclico ---- */
+  const cloudTimers = {};
+  function fitClouds(){
+    document.querySelectorAll('.cloudwrap').forEach(wrap => {
+      const cw = wrap.querySelector('.cw');
+      const s = wrap.clientWidth / 1500;
+      if (wrap.clientWidth === 0) return;
+      cw.style.transform = `scale(${s})`;
+      wrap.style.height = (720 * s) + 'px';
+    });
+  }
+  window.addEventListener('resize', fitClouds);
+
+  function startCloud(cw){
+    fitClouds();
+    const spans = [...cw.querySelectorAll('span')];
+    if (!spans.length) return;
+    /* aparición en cascada */
+    cw.classList.remove('ready');
+    spans.forEach((sp, i) => {
+      sp.style.transitionDelay = (Math.min(i * 18, 900)) + 'ms, 0ms, 0ms, 0ms';
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      cw.classList.add('ready');
+      setTimeout(() => spans.forEach(sp => sp.style.transitionDelay = '0ms'), 1400);
+    }));
+    /* ciclo de resaltado sobre las palabras grandes */
+    const top = spans.slice().sort((a,b) => parseFloat(b.style.fontSize) - parseFloat(a.style.fontSize)).slice(0, 14);
+    let i = 0, prev = null;
+    clearInterval(cloudTimers[cw.id]);
+    cloudTimers[cw.id] = setInterval(() => {
+      if (!cw.closest('.view').classList.contains('on')) return;
+      if (prev) prev.classList.remove('hl','ghl','phl');
+      const sp = top[i % top.length];
+      sp.classList.add('hl');
+      const extra = i % 3 === 1 ? 'ghl' : (i % 3 === 2 ? 'phl' : null);
+      if (extra) sp.classList.add(extra);
+      prev = sp; i++;
+    }, 1500);
+  }
+
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    views.forEach(v => v.classList.remove('on'));
+    const v = document.getElementById('v-' + b.dataset.v);
+    v.classList.add('on');
+    animate(v);
+  }));
+  animate(document.getElementById('v-resumen'));
+  fitClouds();
+</script>
+</body>
+</html>
